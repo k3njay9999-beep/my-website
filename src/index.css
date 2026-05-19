@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --matrix-green: #00ff41;
+  --matrix-dim-green: #008f11;
+  --matrix-dark-green: #003b00;
+  --matrix-black: #0d0208;
+  --matrix-deep-black: #000f00;
+}
+
+body {
+  background-color: var(--matrix-black);
+  color: var(--matrix-green);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  margin: 0;
+}
+
+.matrix-grid {
+  background: linear-gradient(0deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.scanline {
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 255, 65, 0.05), transparent);
+  position: absolute;
+  top: -100px;
+  pointer-events: none;
+  animation: scan 6s linear infinite;
+  z-index: 50;
+}
+
+@keyframes scan {
+  from { top: -100px; }
+  to { top: 100%; }
+}
+
+.crt-glow {
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.7), 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.input-box {
+  background: rgba(0, 59, 0, 0.2);
+  border: 1px solid #00ff41;
+  box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+/* Custom scrollbar for that scifi feel */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--matrix-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--matrix-dark-green);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--matrix-green);
+}

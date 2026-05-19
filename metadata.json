@@ -1,0 +1,6 @@
+{
+  "name": "Kenjay Matrix Portal",
+  "description": "A secure Matrix-themed sci-fi gateway to personal archives with a digital rainfall aesthetic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
